@@ -11,7 +11,7 @@ const description =
   heading="Privacy Policy"
   description={description}
   index={false}
-  updated="Effective December 18, 2026"
+  updated="Effective December 30, 2026"
 >
   <p class="legal-meta">
     <strong>Applies to:</strong> the Culprit mobile app (&ldquo;Culprit&rdquo;,
@@ -46,6 +46,10 @@ const description =
       by our authentication provider; we never see it.
     </li>
     <li>Your first and last name, as entered at sign-up.</li>
+    <li>
+      Your phone&rsquo;s time zone setting (for example, America/New_York),
+      so days and times in your pet&rsquo;s record are counted correctly.
+    </li>
   </ul>
   <p><strong>Pet profile (about your pet):</strong></p>
   <ul>
@@ -132,10 +136,11 @@ const description =
     <li>
       To keep AI features working for everyone, we count how many times your
       account uses each AI feature — food-label extraction, medication-label
-      extraction, symptom-photo reads, and pattern phrasing — per day. These
-      counts enforce fair-use limits so no single account can exhaust the service.
-      They are internal operational data, tied to your account, never shared, and
-      never used for any other purpose.
+      extraction, vomit and stool photo reads, pattern phrasing, Ask, the
+      summary on Record, and the vet report summary — per day. These counts
+      enforce fair-use limits so no single account can exhaust the service.
+      They are internal operational data, tied to your account, never
+      shared, and never used for any other purpose.
     </li>
   </ul>
   <p><strong>What we do NOT collect:</strong></p>
@@ -158,7 +163,9 @@ const description =
       shows you. Pattern detection (which foods or times correlate with which
       symptoms) is computed by our own deterministic code on our servers.
     </li>
-    <li><strong>AI features:</strong> described fully in Section 3.</li>
+    <li>
+      <strong>AI features:</strong> described in Section 3.
+    </li>
     <li>
       <strong>Account email:</strong> we send transactional email only — account
       confirmation and similar. We do not send marketing email.
@@ -197,37 +204,166 @@ const description =
   <h2>3. AI features and what leaves our infrastructure</h2>
   <p>
     Some features send specific data to <strong>Anthropic</strong>, the AI
-    provider whose Claude models power Culprit&rsquo;s AI features. Each is
-    triggered by an action you take. Videos and links you add are never sent to
-    Anthropic, never read by AI or used in pattern findings, and are not printed
-    in vet reports.
+    provider whose Claude models power Culprit&rsquo;s AI features.
+    <strong>Nothing is sent to Anthropic until you allow AI reading in the
+    app</strong>, and you can turn it off at any time in Settings, under
+    <strong>AI reading</strong>. Videos and links you add are never sent to
+    Anthropic, never read by AI or used in pattern findings, and are not
+    printed in vet reports.
+  </p>
+  <p>
+    <strong>When AI reading is on:</strong>
   </p>
   <ul>
     <li>
-      <strong>Food package photos</strong> — when you add a food by photo, the
-      package photo is sent to Anthropic to extract the product name, brand, and
-      ingredients.
+      <strong>Food package photos</strong> — when you add a food by photo,
+      the package photos are sent to Anthropic to extract the product name,
+      brand, and ingredients.
     </li>
     <li>
-      <strong>Medication label photos</strong> — when you add a medication by
-      photo, the label photo is sent to Anthropic to extract the drug name and
-      dose details. The app always asks you to confirm extracted medication
-      details; it never trusts them silently.
+      <strong>Medication label photos</strong> — when you add a medication
+      by photo, the label photo is sent to Anthropic to extract the drug
+      name and dose details. A prescription label can show your name, your
+      clinic, and a prescription number. The app always asks you to confirm
+      extracted medication details; it never trusts them silently.
     </li>
     <li>
-      <strong>Symptom photos</strong> — when you request an AI read of a symptom
-      photo you logged (for example a photo of vomit), that photo is sent to
-      Anthropic to describe what is visible in that single photo. The read is
-      observational only — see the
+      <strong>Vomit and stool photos</strong> — when you log a vomit or a
+      stool with a photo, or add a photo to one later, the entry&rsquo;s
+      photos (up to three) are sent to Anthropic to describe what is visible
+      in them. This happens on its own, without another tap. If it could not
+      finish then, they can be sent the next time you open the entry. A
+      photo you logged while AI reading was off is sent only if you ask for
+      a read of it on that entry. The read is observational only — see the
       <a href="/disclaimer">Veterinary Disclaimer</a>.
     </li>
     <li>
-      <strong>Pattern phrasing</strong> — when the app phrases a pattern finding
-      into a sentence, it sends Anthropic only the computed, structured finding
-      (for example, event counts and the food or time window involved). Your raw
-      log history and your photos are never sent for this purpose.
+      <strong>Pattern phrasing</strong> — when the app updates your
+      pet&rsquo;s pattern findings, which it does on its own, it may send
+      Anthropic your pet&rsquo;s name with a computed finding (for example,
+      the symptom, how many times it was logged, and over how many days), so
+      the finding can be put into a sentence. Your notes, your photos, and
+      your log entries themselves are never sent for this purpose.
+    </li>
+    <li>
+      <strong>Ask</strong> — where Ask is available on your account, each
+      question you type is sent to Anthropic with your pet&rsquo;s name and
+      species, up to six of the latest questions and answers in that
+      conversation, and the parts of your pet&rsquo;s record the app looks
+      up to answer it. Those can be:
+      <ul>
+        <li>
+          entries: what kind each one is, its date and time (or the span
+          you gave), whether it has a photo, and how often a symptom was
+          logged, when, and at what time of day;
+        </li>
+        <li>
+          meals: food names, types and proteins, how often each was
+          logged, how much was eaten, and foods left out all day;
+        </li>
+        <li>
+          medicines: their names, the dose amount you typed, whether
+          each is current, how many doses were given, missed, not fully
+          taken or unconfirmed, and when the last was given;
+        </li>
+        <li>
+          weights and their dates, and how far along a current diet
+          trial is;
+        </li>
+        <li>
+          what earlier AI reads of vomit and stool photos found, and
+          whether you edited them;
+        </li>
+        <li>
+          Culprit&rsquo;s own pattern findings and warnings about your
+          pet, with the counts, dates and details behind them. These can
+          include the dates of past and booked vet visits, your time
+          zone, and what you told the app about your vet: that they know
+          about a symptom, that you talked about it at a visit, or that
+          they started a trial or a medicine for it;
+        </li>
+        <li>
+          the internal codes our database uses for those entries, foods
+          and medicines.
+        </li>
+      </ul>
+      <p>
+        If a question is about a vomit or stool photo that has not been
+        read yet, that entry&rsquo;s photos can be sent as described
+        above. Ask looks up what a question calls for, not your whole
+        record. We do not store your questions or the answers on our
+        servers; the conversation is held only in the app&rsquo;s memory,
+        never saved on your phone.
+      </p>
     </li>
   </ul>
+  <p>
+    <strong>Reading your record (separate permission).</strong> Where it is
+    available on your account, Culprit can also write a short summary at the
+    top of Record, and Ask can read words you have written. The two share one
+    yes, which is separate from AI reading and needs AI reading to be on.
+    Without it, no summary is written, and Ask answers without the words
+    listed below.
+  </p>
+  <ul>
+    <li>
+      <strong>The summary on Record</strong> — while you have Record open,
+      the app can ask for a new summary when there isn&rsquo;t one, when
+      your pet&rsquo;s record or a warning has changed, or when the last one
+      is a few days old. For each one, it sends Anthropic:
+      <ul>
+        <li>
+          your pet&rsquo;s name, and whether to say she, he or they;
+        </li>
+        <li>
+          counts and dates worked out from what you logged: symptoms,
+          meals and treats and how much was eaten, medicines and doses,
+          and how many days had entries;
+        </li>
+        <li>
+          weights and their dates;
+        </li>
+        <li>
+          food and medicine names, as they are saved in the app;
+        </li>
+        <li>
+          a diet trial&rsquo;s name and dates, and the dates of vet
+          visits;
+        </li>
+        <li>
+          short notes you wrote on symptoms, word for word;
+        </li>
+        <li>
+          when a warning about your pet is showing, its words;
+        </li>
+        <li>
+          the AI&rsquo;s own draft, so that it can be corrected and
+          checked before you see it.
+        </li>
+      </ul>
+      <p>
+        Your photos, your answers in Noticed, and notes on anything other
+        than a symptom are never sent for this purpose. We do not add your
+        name, your email, or your vet&rsquo;s or clinic&rsquo;s name.
+      </p>
+    </li>
+    <li>
+      <strong>Ask, reading what you&rsquo;ve written</strong> — with this
+      yes, what Ask sends can also include the notes on the entries it looks
+      up, and what is under <em>What it looked like</em> and <em>What was
+      it?</em> on a vomit or stool. If you take the yes back, Ask stops
+      reading those words, and its earlier answers in a conversation are not
+      sent again.
+    </li>
+  </ul>
+  <p>
+    If visit summaries are also available on your account and you have allowed
+    them, Ask can also send lines from the summary of a past vet visit, which
+    are copied from your own notes and questions for that visit, with the
+    visit&rsquo;s date, the dates of other visits on or after that day, and
+    whether the visit&rsquo;s paperwork holds an instruction to call. The
+    words of the paperwork are not sent by Ask.
+  </p>
   <p>
     <strong>Vet report summary (separate permission).</strong> Vet reports are
     assembled by our own code from your logs. Where the AI summary is available on
@@ -269,16 +405,19 @@ const description =
       your account can read and write only its own rows.
     </li>
     <li>
-      <strong>Anthropic</strong> processes the specific data described in Section
-      3, when you use those features.
+      <strong>Anthropic</strong> processes the specific data described in
+      Section 3, at the times and with the permissions described there.
     </li>
     <li>
       <strong>An email delivery provider</strong> handles transactional account
       email.
     </li>
     <li>
-      A copy of your recent data is also cached <strong>on your device</strong> so
-      the app works offline. It is wiped when you sign out or delete your account.
+      A copy of your recent data is also cached <strong>on your
+      device</strong> so the app works offline. It is wiped when you sign
+      out or delete your account. The summary on Record is never saved on
+      your device; it is held only in the app&rsquo;s memory while the app
+      is running.
     </li>
     <li>
       <strong>Videos you add from your phone</strong> are kept only on that phone
@@ -319,7 +458,19 @@ const description =
       your phone is deleted from the phone once the chance to undo the removal has
       passed.
     </li>
-    <li>Computed pattern findings are cached for about 24 hours and continuously replaced.</li>
+    <li>
+      We keep your pet&rsquo;s latest computed pattern findings. While you
+      use the app they are worked out again about every 24 hours, or sooner
+      when the record changes, and each new set replaces the last.
+    </li>
+    <li>
+      We keep one AI summary of the record for each pet on our servers, with
+      the facts it uses and the notes it quotes. A new one replaces it. It
+      is deleted when you take back either yes in Section 3, when you delete
+      an entry it quotes or change that entry&rsquo;s note (as soon as your
+      phone syncs the change), and when you delete your account. Archiving a
+      pet keeps it with the rest of that pet&rsquo;s record.
+    </li>
     <li>
       Routine encrypted backups may hold residual copies for a short period after
       deletion, until they rotate out.
@@ -335,9 +486,9 @@ const description =
   </p>
   <ul>
     <li>
-      Your account, your name and email, your pets, and every log, event, report,
-      and analysis are hard-deleted — removed, not hidden or
-      &ldquo;deactivated&rdquo;.
+      Your account, your name and email, your pets, and every log, event,
+      report, analysis, and AI summary are hard-deleted — removed, not
+      hidden or &ldquo;deactivated&rdquo;.
     </li>
     <li>
       Your photos and attachments are purged from file storage, including symptom
